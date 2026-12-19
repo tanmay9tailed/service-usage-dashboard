@@ -56,3 +56,13 @@ test('API filters inclusively and rejects invalid ranges and unknown services',(
   assert.equal(get('from=2026-10-20&to=2026-10-01').status,400)
   assert.equal(get('service=missing').status,400)
 })
+
+test('deployed assets resolve inside the GitHub Pages project',()=>{
+  const base=new URL('https://tanmay9tailed.github.io/service-usage-dashboard/')
+  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const assets=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>new URL(m[1],base).href)
+  for(const name of ['style.css','app.js']){
+    assert.ok(assets.includes(base.href+name))
+    assert.ok(readFileSync(new URL(name,import.meta.url)).length)
+  }
+})

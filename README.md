@@ -1,6 +1,10 @@
 # Relay | Service operations
 
-Run **npm start** with Node.js 20 or later, then open http://127.0.0.1:3000. No install, credentials or database required. Set PORT to change the port. Run **npm test** for the five Node tests.
+[Open the live dashboard](https://tanmay9tailed.github.io/service-usage-dashboard/)
+
+GitHub Pages hosts the static frontend and JSON snapshot. The browser runs the same cleaning function as the Node API. Run locally to use the HTTP API.
+
+Run **npm start** with Node.js 20 or later, then open http://127.0.0.1:3000. No install, credentials or database required. Set PORT to change the port. Run **npm test** for the six Node tests.
 
 ## Morning review
 
@@ -11,7 +15,7 @@ Click **Inspect search** to isolate it. The service and inclusive date filters u
 ## Implementation
 
 - server.js serves an explicit list of assets and GET /api/usage. Try /api/usage?service=search&from=2026-10-24&to=2026-10-30. Invalid ranges and unknown services return 400.
-- usage.js cleans the fixed snapshot once at startup. The browser fetches the 239 retained readings once and uses the same module for local aggregation. This keeps filtering responsive for the small dataset.
+- usage.js cleans the fixed snapshot once at startup. The local dashboard fetches the 239 retained readings once and uses the same module for local aggregation. This keeps filtering responsive for the small dataset.
 - app.js renders native controls, SVG trends and the service table. The tests exercise the real fixture, aggregation, alerts and HTTP handler in memory.
 - The overall rate is total errors divided by total requests. Spend is summed in cents. Peak p95 means the largest observed daily p95. Daily percentiles cannot recover a pooled percentile.
 - The alert compares the last two equal windows of up to seven days within the selection, requiring at least three days each and complete service coverage. It shows the largest rise of at least 0.5 percentage points and 50% relative. These are triage heuristics, not contractual thresholds.
@@ -32,3 +36,4 @@ After cleaning, 239 of 240 expected service-days contribute 44,229,319 requests,
 ## With more time
 
 I'd reconcile the Oct 19 conflict against stable service IDs from the source and add a coverage check against an independent calendar and service registry. The current gap check only detects dates present somewhere in the snapshot.
+

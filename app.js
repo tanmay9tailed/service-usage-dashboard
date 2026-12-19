@@ -1,4 +1,4 @@
-import {summarize,detect} from './usage.js'
+import {clean,summarize,detect} from './usage.js'
 const $ = selector => document.querySelector(selector)
 const paths = {
   db:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
@@ -188,9 +188,12 @@ service.onchange=()=>{query.value='';render()}
 query.oninput=table
 metric.onchange=()=>draw($('#chart'),metric.value)
 try {
-  const response=await fetch('/api/usage')
+  // GitHub Pages serves static files only. Share the API's normalization logic.
+  const staticSite=location.hostname.endsWith('.github.io')
+  const response=await fetch(staticSite ? './service-usage.json' : './api/usage')
   if(!response.ok)throw Error('Usage unavailable')
-  data=await response.json()
+  const payload=await response.json()
+  data=staticSite ? clean(payload) : payload
   start=from.min=to.min=data.dates[0]
   end=from.max=to.max=data.dates.at(-1)
   data.services.forEach(name=>service.add(new Option(name,name)))

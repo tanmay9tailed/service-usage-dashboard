@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay · Service overview</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="#6445ed"><path d="M0 17 9 3h8L8 17zM4 27 20 3h8L12 27zM15 27l9-14h8l-9 14z"/></svg>Relay</div>
+<span class="context">Service operations</span>
+<button id="notes"><i data-icon="db"></i>Data notes <b id="count"></b></button>
+<button id="export"><i data-icon="download"></i>Export CSV</button>
+</nav></header>
+<main>
+<section class="intro">
+<div><h1>Service overview</h1><div id="summary" role="status">Loading usage…</div></div>
+<div class="controls">
+<label class="control"><i data-icon="layers"></i><select id="service" aria-label="Filter by service"><option value="">All services</option></select></label>
+<div class="range"><button id="dates" aria-expanded="false"><i data-icon="calendar"></i><span id="dateLabel">Date range</span><i data-icon="down"></i></button>
+<form hidden id="picker"><label>From<input required type="date" id="from"></label><label>To<input required type="date" id="to"></label>
+<div><button type="button" id="reset">Full range</button><button class="primary">Apply</button></div></form></div>
+</div>
+</section>
+<section id="metrics"></section>
+<section class="middle">
+<article class="plot">
+<div class="row"><h2>Daily trends</h2><select id="metric" aria-label="Trend metric"><option value="rate">Error rate</option><option value="requests">Requests</option><option value="cost">Spend</option></select></div>
+<div id="chart"></div>
+</article>
+<article id="insight"></article>
+</section>
+<article class="breakdown">
+<div class="row"><h2>Service breakdown</h2><label class="control"><i data-icon="search"></i><input id="query" type="search" aria-label="Search services or regions" placeholder="Search services or regions"></label></div>
+<div class="scroll"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+</article>
+<footer>All dates in UTC · Costs in USD · Peak p95 is the highest reported daily p95.</footer>
+</main>
+<dialog><div class="row"><h2>Data notes</h2><button id="close" aria-label="Close">✕</button></div><div id="issues"></div></dialog>
+</body></html>
